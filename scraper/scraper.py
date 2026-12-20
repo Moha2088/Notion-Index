@@ -33,6 +33,16 @@ excluded_keywords = [
     "business",
 ]
 
+target_keywords = [
+    "full stack",
+    "fullstack",
+    "full-stack",
+    "software developer",
+    "softwareudvikler"
+    "frontend", 
+    "backend",
+]
+
 async def scrape_job_posting():
     logger.info("Scraping..")
 
@@ -58,6 +68,9 @@ async def scrape_job_posting():
     job_posting_url = target_div.find("h4").find("a")["href"]
 
     if any(keyword in position.lower() for keyword in excluded_keywords):
+        return
+
+    if any(target not in position.lower() for target in target_keywords):
         return
 
     return JobPosting(
