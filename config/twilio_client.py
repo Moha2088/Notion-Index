@@ -1,5 +1,4 @@
-from dotenv import load_dotenv
-from twilio.http.http_client import os
+import os
 from twilio.rest import Client
 
 AUTH_TOKEN = os.getenv("AUTH_TOKEN")
